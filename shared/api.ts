@@ -34,29 +34,50 @@ export interface NavbarConfig {
  * Content Section Types - Building blocks for lessons/labs
  */
 export type ContentSectionType = "text" | "code" | "image" | "video" | "pdf" | "audio" | "note" | "challenge";
+export type AccessLevel = "public" | "locked" | "instructor-only";
+export type ContentStatus = "draft" | "published" | "archived";
 
+/**
+ * Protection & Access Control Settings
+ */
 export interface ContentProtection {
   allowCopy: boolean;
   allowDownload: boolean;
+  allowPrint: boolean;
   requiresPurchase: boolean;
   applyWatermark: boolean;
-  viewableAfterPurchase: boolean;
+  accessLevel: AccessLevel;
 }
 
+/**
+ * Code Block Structure
+ */
 export interface CodeBlock {
+  id: string;
   language: string;
   code: string;
   fileName?: string;
+  description?: string;
 }
 
+/**
+ * Media File Structure
+ */
 export interface MediaFile {
+  id: string;
   url: string;
   fileName: string;
   fileSize: number;
-  uploadedAt: Date;
+  mimeType: string;
+  uploadedAt: string;
   type: "image" | "video" | "pdf" | "audio";
+  thumbnailUrl?: string;
+  duration?: number;
 }
 
+/**
+ * Content Section - Individual content piece
+ */
 export interface ContentSection {
   id: string;
   order: number;
@@ -66,6 +87,12 @@ export interface ContentSection {
 
   // Text content
   content?: string;
+  formatting?: {
+    fontSize?: string;
+    fontFamily?: string;
+    textColor?: string;
+    highlightedText?: string[];
+  };
 
   // Code content
   code?: CodeBlock;
@@ -73,63 +100,118 @@ export interface ContentSection {
   // Media content
   media?: MediaFile;
 
+  // Note Section
+  noteStyle?: "info" | "warning" | "success" | "error";
+
   // Challenge
   challenge?: {
+    id: string;
     instructions: string;
     sampleInput?: string;
     expectedOutput?: string;
+    difficulty: "easy" | "medium" | "hard";
   };
 
   // Protection settings
   protection: ContentProtection;
 
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt: string;
+  updatedAt: string;
 }
 
+/**
+ * Lesson - Container for multiple content sections
+ */
+export interface Lesson {
+  id: string;
+  title: string;
+  description?: string;
+  courseId: string;
+  labId: string;
+  order: number;
+  sections: ContentSection[];
+  estimatedTime: number;
+  status: ContentStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/**
+ * Lab Exercise
+ */
+export interface Lab {
+  id: string;
+  title: string;
+  description: string;
+  courseId: string;
+  skillLevel: "beginner" | "intermediate" | "advanced";
+  estimatedTime: number;
+  format: "manual" | "video" | "challenge" | "instructor-led" | "master";
+  lessons: Lesson[];
+  status: ContentStatus;
+  price?: number;
+  pointsReward?: number;
+  certification?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/**
+ * Course - Top level container
+ */
+export interface Course {
+  id: string;
+  title: string;
+  description: string;
+  category: "AWS" | "Azure" | "GCP" | "DevOps" | "Development" | "Architecture" | "Security";
+  skillLevel: "beginner" | "intermediate" | "advanced";
+  labs: Lab[];
+  status: ContentStatus;
+  price?: number;
+  pointsReward?: number;
+  instructorId?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/**
+ * Learning Path - Groups multiple courses
+ */
 export interface LearningPath {
   id: string;
   title: string;
   description: string;
-  certification: string;
+  certification: "AWS-SAA" | "AWS-DOP" | "AZ-900" | "GCP-ACE" | "CKA" | "Other";
   skillLevel: "beginner" | "intermediate" | "advanced";
   courseIds: string[];
-  createdAt: Date;
-  updatedAt: Date;
+  estimatedHours: number;
+  price?: number;
+  createdAt: string;
+  updatedAt: string;
 }
 
-export interface CourseWithHierarchy {
-  id: string;
-  title: string;
-  description: string;
-  category: string;
-  labIds: string[];
-  createdAt: Date;
-  updatedAt: Date;
+/**
+ * User Purchase/Access Record
+ */
+export interface UserAccess {
+  userId: string;
+  courseId?: string;
+  labId?: string;
+  lessonId?: string;
+  accessLevel: AccessLevel;
+  purchasedAt: string;
+  expiresAt?: string;
 }
 
-export interface LabWithContent {
-  id: string;
-  title: string;
-  description: string;
-  skillLevel: "beginner" | "intermediate" | "advanced";
-  estimatedTime: number;
-  format: "manual" | "video" | "challenge" | "instructor-led";
-  lessonIds: string[];
-  status: "draft" | "pending_approval" | "approved" | "published";
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-export interface LessonWithSections {
-  id: string;
-  title: string;
-  description?: string;
-  labId: string;
-  courseId: string;
-  order: number;
-  sections: ContentSection[];
-  status: "draft" | "published";
-  createdAt: Date;
-  updatedAt: Date;
+/**
+ * Completion tracking
+ */
+export interface Progress {
+  userId: string;
+  courseId?: string;
+  labId?: string;
+  lessonId?: string;
+  completionPercentage: number;
+  completedAt?: string;
+  certificateUrl?: string;
 }
