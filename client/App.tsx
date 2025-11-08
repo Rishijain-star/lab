@@ -54,6 +54,13 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/why-choose-us" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+
+            {/* Learning Platform Routes */}
+            <Route path="/courses" element={<Courses />} />
+            <Route path="/courses/:courseId" element={<CourseDetail />} />
+            <Route path="/labs/:labId" element={<LabDetail />} />
+            <Route path="/lessons/:lessonId" element={<LessonView />} />
+
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
