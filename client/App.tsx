@@ -22,6 +22,10 @@ import WriterCourses from "./pages/WriterCourses";
 import WriterLessons from "./pages/WriterLessons";
 import ApprovalQueue from "./pages/ApprovalQueue";
 import SupportPanel from "./pages/SupportPanel";
+import Courses from "./pages/Courses";
+import CourseDetail from "./pages/CourseDetail";
+import LabDetail from "./pages/LabDetail";
+import LessonView from "./pages/LessonView";
 
 const queryClient = new QueryClient();
 
