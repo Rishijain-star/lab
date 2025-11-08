@@ -26,6 +26,7 @@ import Courses from "./pages/Courses";
 import CourseDetail from "./pages/CourseDetail";
 import LabDetail from "./pages/LabDetail";
 import LessonView from "./pages/LessonView";
+import ContentEditor from "./pages/ContentEditor";
 
 const queryClient = new QueryClient();
 
