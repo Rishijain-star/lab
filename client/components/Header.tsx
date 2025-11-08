@@ -12,6 +12,7 @@ export default function Header() {
 
   const baseNavItems = [
     { label: "Home", path: "/" },
+    { label: "Courses", path: "/courses" },
     { label: "Guided Labs", path: "/labs" },
     { label: "Certifications", path: "/certifications" },
     { label: "About", path: "/about" },
