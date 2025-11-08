@@ -141,7 +141,7 @@ export default function Dashboard() {
                   {
                     icon: "👥",
                     label: "Manage Users",
-                    path: "/admin",
+                    path: "/manage-users",
                     active: false,
                   },
                 );
