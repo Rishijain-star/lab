@@ -22,6 +22,11 @@ import WriterCourses from "./pages/WriterCourses";
 import WriterLessons from "./pages/WriterLessons";
 import ApprovalQueue from "./pages/ApprovalQueue";
 import SupportPanel from "./pages/SupportPanel";
+import Courses from "./pages/Courses";
+import CourseDetail from "./pages/CourseDetail";
+import LabDetail from "./pages/LabDetail";
+import LessonView from "./pages/LessonView";
+import ContentEditor from "./pages/ContentEditor";
 
 const queryClient = new QueryClient();
 
@@ -50,6 +55,14 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/why-choose-us" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+
+            {/* Learning Platform Routes */}
+            <Route path="/courses" element={<Courses />} />
+            <Route path="/courses/:courseId" element={<CourseDetail />} />
+            <Route path="/labs/:labId" element={<LabDetail />} />
+            <Route path="/lessons/:lessonId" element={<LessonView />} />
+            <Route path="/editor" element={<ContentEditor />} />
+
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

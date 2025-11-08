@@ -119,10 +119,10 @@ export default function Dashboard() {
                   path: "/dashboard",
                   active: true,
                 },
-                { icon: "📚", label: "My Courses", path: "/labs" },
-                { icon: "🎯", label: "Learning Paths", path: "/dashboard" },
-                { icon: "🏆", label: "Achievements", path: "/dashboard" },
-                { icon: "💬", label: "Messages", path: "/dashboard" },
+                { icon: "📚", label: "My Courses", path: "/my-courses" },
+                { icon: "🎯", label: "Learning Paths", path: "/learning-paths" },
+                { icon: "🏆", label: "Achievements", path: "/achievements" },
+                { icon: "💬", label: "Messages", path: "/messages" },
               ];
 
               const roleItems = [];
@@ -141,7 +141,7 @@ export default function Dashboard() {
                   {
                     icon: "👥",
                     label: "Manage Users",
-                    path: "/admin",
+                    path: "/manage-users",
                     active: false,
                   },
                 );
