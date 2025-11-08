@@ -61,6 +61,7 @@ export default function App() {
             <Route path="/courses/:courseId" element={<CourseDetail />} />
             <Route path="/labs/:labId" element={<LabDetail />} />
             <Route path="/lessons/:lessonId" element={<LessonView />} />
+            <Route path="/editor" element={<ContentEditor />} />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
