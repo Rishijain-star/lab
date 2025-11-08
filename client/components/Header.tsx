@@ -28,7 +28,10 @@ export default function Header() {
           : []),
         ...(currentUser.permissions.create ||
         currentUser.roles.includes("writer")
-          ? [{ label: "Content", path: "/content" }]
+          ? [
+              { label: "Content", path: "/content" },
+              { label: "Editor", path: "/editor" },
+            ]
           : []),
         ...(currentUser.permissions.approve ||
         currentUser.roles.includes("approval")
